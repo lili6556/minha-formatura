@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minha Formatura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#050c24; --bg2:#0b1d4d; --navy:#0f2a6b; --navy-d:#081845; --shine:#cfe0ff;
+  --gold1:#fff4cf; --gold2:#e6c97a; --gold3:#a98a3f;
+  --i1:url(capa.jpg); --i2:url(informacoes.jpg);
+  box-sizing:border-box;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg1:#050c24}}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%}
+body{margin:0;background:var(--bg1);color:var(--shine);overflow:hidden;font-family:"Cormorant Garamond",Georgia,serif}
+#sparkles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.view{position:fixed;inset:0;display:none;align-items:center;justify-content:center;overflow:hidden}
+.view.on{display:flex}
+.gold{background:linear-gradient(135deg,var(--gold1),var(--gold2) 40%,var(--gold3) 70%,var(--gold2))}
+
+/* ---------- Página 1: cartão postal ---------- */
+#p0{background:radial-gradient(ellipse at 50% 35%,var(--bg2),var(--bg1) 72%) var(--bg1)}
+.postcard{position:absolute;inset:0;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));display:flex}
+.frame{position:relative;flex:1;border:12px solid transparent;border-image:repeating-linear-gradient(135deg,#2a5bd7 0 16px,#eaf1ff 16px 32px,#0b1d4d 32px 48px,#eaf1ff 48px 64px) 12;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5vh 6vw;
+  background:linear-gradient(160deg,rgba(20,52,131,.55),rgba(8,24,69,.7));box-shadow:inset 0 0 0 6px rgba(8,24,69,.9),inset 0 0 0 7px rgba(230,201,122,.45),0 0 60px rgba(60,110,255,.25)}
+.top{position:absolute;top:calc(14px + 2vh);left:6vw;right:6vw;display:flex;justify-content:space-between;align-items:flex-start}
+.top span{font-style:italic;font-size:clamp(.95rem,3.4vw,1.2rem);letter-spacing:.14em;opacity:.85}
+.stamp{width:clamp(46px,13vw,66px);aspect-ratio:3/4;padding:5px;border-radius:2px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.stamp i{display:grid;place-items:center;height:100%;border:1px dashed rgba(8,24,69,.6);color:var(--navy-d);font:600 1.3rem "Cormorant Garamond",serif}
+.lead{font-style:italic;font-size:clamp(1.1rem,4.4vw,1.6rem);letter-spacing:.16em;margin:0}
+.title{margin:.05em 0;font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(4.2rem,22vw,9rem);line-height:1;
+  background:linear-gradient(100deg,#9fbdf5 20%,#fff 45%,#9fbdf5 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tsheen 5s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(130,170,255,.55))}
+.year{margin:0;font-size:clamp(1.6rem,7vw,2.6rem);letter-spacing:.4em;color:#fff;padding-left:.4em}
+.rule{width:min(60vw,320px);height:1px;margin:3vh 0;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.seal{position:relative;margin-top:3vh;width:clamp(100px,28vw,132px);aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;text-align:center;color:var(--navy-d);
+  font:600 clamp(.95rem,3.6vw,1.15rem)/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;box-shadow:inset 0 0 0 5px rgba(255,244,207,.55),inset 0 0 0 7px rgba(169,138,63,.8),0 6px 24px rgba(0,0,0,.55),0 0 34px rgba(230,201,122,.55);animation:glow 2.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.seal span{display:block;font-family:"Pinyon Script",cursive;font-weight:400;font-size:1.9em;line-height:.9}
+.seal:focus-visible,.next:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.seal:active{transform:scale(.94)}
+.tap{margin:1.6vh 0 0;font-style:italic;font-size:1rem;opacity:.8}
+
+/* ---------- Capa e informações: imagens em tela cheia ---------- */
+.bg{position:absolute;inset:-4%;background-size:100% 100%;filter:blur(28px) saturate(1.15)}
+#p1 .bg,#p1 .pic{background-image:var(--i1)} #p2 .bg,#p2 .pic{background-image:var(--i2)}
+.pic{position:relative;width:min(100vw,calc(100vh*1240/1748));aspect-ratio:1240/1748;background-size:100% 100%;cursor:pointer;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent),linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent),linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+@supports (height:100dvh){.pic{width:min(100vw,calc(100dvh*1240/1748))}}
+#p2 .pic{cursor:default}
+.pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);background-size:260% 100%;background-position:130% 0;animation:sheen 5s ease-in-out infinite}
+.burst{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:4}
+.burst::before{content:"";position:absolute;left:50%;top:50%;width:30vmax;height:30vmax;margin:-15vmax;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(190,215,255,.9) 25%,rgba(80,130,255,.35) 55%,transparent 70%);transform:scale(0)}
+.burst::after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.8) 50%,transparent 58%);transform:translateX(-120%)}
+.play .burst{animation:flash 2.2s ease-out forwards}
+.play .burst::before{animation:grow 2.2s ease-out forwards}
+.play .burst::after{animation:sweep 1.5s ease-in-out .3s forwards}
+.view .pic,.view .bg{opacity:0}
+.play .bg{animation:fade 1.2s ease-out 1.3s forwards}
+.play .pic{transform:scale(.95);animation:reveal 1.4s ease-out 1.4s forwards}
+.fast .burst,.fast .burst::before{animation-duration:1.3s}
+.fast .burst::after{animation-duration:.9s;animation-delay:.1s}
+.fast .bg{animation-delay:.6s}.fast .pic{animation-delay:.7s}
+
+.next{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;border:0;border-radius:999px;padding:.7em 1.9em;cursor:pointer;color:var(--navy-d);opacity:0;pointer-events:none;
+  font:600 1.15rem "Cormorant Garamond",Georgia,serif;letter-spacing:.12em;box-shadow:0 4px 18px rgba(0,0,0,.5),0 0 26px rgba(230,201,122,.6)}
+.play .next{pointer-events:auto;animation:fade 1s ease-out 3s forwards,bob 2s ease-in-out 4s infinite}
+
+.seal::before{content:"";position:absolute;inset:-16px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(rgba(255,226,140,.6) 0 4deg,transparent 4deg 12deg);-webkit-mask:radial-gradient(circle,transparent 60%,#000 63%,transparent 74%);mask:radial-gradient(circle,transparent 60%,#000 63%,transparent 74%);animation:spin 16s linear infinite}
+.postmark{position:absolute;right:clamp(40px,12vw,60px);top:4px;width:clamp(72px,21vw,100px);transform:rotate(-14deg);opacity:.6}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tsheen{from{background-position:130% 0}50%{background-position:-30% 0}to{background-position:130% 0}}
+@keyframes sheen{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}
+@keyframes glow{50%{transform:scale(1.06);box-shadow:inset 0 0 0 5px rgba(255,244,207,.55),inset 0 0 0 7px rgba(169,138,63,.8),0 6px 24px rgba(0,0,0,.55),0 0 56px rgba(255,226,140,.9)}}
+@keyframes flash{0%{opacity:1}75%{opacity:1}100%{opacity:0}}
+@keyframes grow{to{transform:scale(3.4)}}
+@keyframes sweep{to{transform:translateX(120%)}}
+@keyframes reveal{to{opacity:1;transform:scale(1)}}
+@keyframes fade{to{opacity:1}}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){
+  .title,.seal,.seal::before,.pic::after,.next{animation:none!important}
+  .play .burst,.play .burst::before,.play .burst::after{animation:none}
+  .play .bg,.play .pic{animation-duration:.01s;animation-delay:0s}
+  .play .next{opacity:1}
+}
+</style>
+</head>
+<body>
+<main id="p0" class="view on">
+  <div class="postcard">
+    <div class="frame">
+      <div class="top"><span>Convite</span><svg class="postmark" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="pc" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#cfe0ff" stroke-width="2"/><circle cx="50" cy="50" r="27" fill="none" stroke="#cfe0ff" stroke-width="1.2"/><text font-size="9" letter-spacing="2" fill="#cfe0ff" font-family="Cormorant Garamond,serif"><textPath href="#pc">FORMATURA • 2026 • FORMATURA • </textPath></text><text x="50" y="58" text-anchor="middle" font-size="22" fill="#cfe0ff" font-family="Pinyon Script,cursive">26</text></svg><div class="stamp gold"><i>26</i></div></div>
+      <p class="lead">Você está convidado(a) para a</p>
+      <h1 class="title">Formatura</h1>
+      <p class="year">2026</p>
+      <div class="rule"></div>
+      <button class="seal gold" id="open" type="button" aria-label="Abrir convite"><div><span>Abrir</span>convite</div></button>
+      <p class="tap">toque no selo dourado</p>
+    </div>
+  </div>
+</main>
+
+<main id="p1" class="view">
+  <div class="bg"></div>
+  <div class="burst" aria-hidden="true"></div>
+  <div class="pic" id="cover" role="img" aria-label="Capa do convite de formatura 2026, com fotos da formanda e detalhes em azul marinho e prata"></div>
+  <button class="next gold" id="next" type="button">Continuar</button>
+</main>
+
+<main id="p2" class="view">
+  <div class="bg"></div>
+  <div class="burst" aria-hidden="true"></div>
+  <div class="pic" role="img" aria-label="Minha Formatura. Com muita alegria, convido você para celebrar comigo essa conquista tão especial! Será uma felicidade ter você ao meu lado nesse momento tão importante. Local: Centro Paroquial São Daniel Comboni. Horário: recomendo chegar às 18h40 para garantir seu lugar com tranquilidade."></div>
+</main>
+<canvas id="sparkles" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+  var v={'':document.getElementById('p0'),capa:document.getElementById('p1'),info:document.getElementById('p2')};
+  function route(){
+    var h=location.hash.replace('#','');if(!v[h])h='';
+    for(var k in v){var e=v[k];e.classList.toggle('on',k===h);e.classList.remove('play','fast');}
+    if(h){var e=v[h];void e.offsetWidth;if(h==='info')e.classList.add('fast');e.classList.add('play');}
+  }
+  function go(h){location.hash=h}
+  var P=[],busy=false;
+  function burst(cx,cy){var cols=['#fff4cf','#e6c97a','#ffffff','#cfe0ff','#8fb2ff'];
+    for(var i=0;i<90;i++){var a=Math.random()*6.28,sp=(Math.random()*7+2)*dpr;P.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2*dpr,l:1,r:(Math.random()*2.2+1)*dpr,c:cols[i%5]});}}
+  document.getElementById('open').addEventListener('click',function(){
+    if(busy)return;busy=true;
+    if(still){go('capa');busy=false;return;}
+    var r=this.getBoundingClientRect();burst((r.left+r.width/2)*dpr,(r.top+r.height/2)*dpr);
+    setTimeout(function(){go('capa');busy=false;},550);});
+  var tx=0,ty=0;
+  addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+    if(v.capa.classList.contains('play')&&(dx<-60||dy<-70)&&Math.abs(dx)+Math.abs(dy)>60)go('info');
+    else if(v.info.classList.contains('play')&&dx>70)go('capa');},{passive:true});
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();go('info')});
+  document.getElementById('cover').addEventListener('click',function(){if(v.capa.classList.contains('play'))go('info')});
+  window.addEventListener('hashchange',route);route();
+
+  var c=document.getElementById('sparkles'),x=c.getContext('2d'),W,H,S=[],dpr=Math.min(devicePixelRatio||1,2);
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;}
+  function init(){S=[];var n=Math.round(innerWidth*innerHeight/12000);
+    for(var i=0;i<n;i++)S.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.5+.4)*dpr,p:Math.random()*6.28,v:Math.random()*.02+.006,big:Math.random()<.13});}
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<S.length;i++){var s=S[i];s.p+=s.v;x.globalAlpha=.3+.6*Math.abs(Math.sin(s.p));x.fillStyle='#e6efff';
+      if(s.big){var L=s.r*5;x.fillRect(s.x-L,s.y-.5*dpr,L*2,dpr);x.fillRect(s.x-.5*dpr,s.y-L,dpr,L*2);}
+      x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill();}
+    for(var j=P.length-1;j>=0;j--){var q=P[j];q.x+=q.vx;q.y+=q.vy;q.vy+=.14*dpr;q.vx*=.985;q.l-=.014;
+      if(q.l<=0){P.splice(j,1);continue;}
+      x.globalAlpha=q.l;x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,q.r,0,6.28);x.fill();
+      x.fillRect(q.x-q.r*3,q.y-.5*dpr,q.r*6,dpr);x.fillRect(q.x-.5*dpr,q.y-q.r*3,dpr,q.r*6);}
+    if(!still)requestAnimationFrame(draw);
+  }
+  size();init();draw();
+  addEventListener('resize',function(){size();init();if(still)draw();});
+})();
+</script>
+</body>
+</html>
